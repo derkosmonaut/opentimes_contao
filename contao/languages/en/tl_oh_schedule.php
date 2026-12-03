@@ -14,6 +14,8 @@ $GLOBALS['TL_LANG']['tl_oh_schedule']['types'] = [
     'season' => 'Seasonal hours',
 ];
 
+$GLOBALS['TL_LANG']['tl_oh_schedule']['notice'] = ['Season notes', 'Apply only while this season is active, e.g. "Weather permitting". One line per note.'];
+$GLOBALS['TL_LANG']['tl_oh_schedule']['notice_legend'] = 'Notes';
 $GLOBALS['TL_LANG']['tl_oh_schedule']['title_legend'] = 'Schedule';
 $GLOBALS['TL_LANG']['tl_oh_schedule']['season_legend'] = 'Season';
 

@@ -9,6 +9,7 @@ use DateTimeZone;
 use Derkosmonaut\OpenTimesBundle\Output\ViewDataBuilder;
 use Derkosmonaut\OpenTimesBundle\Resolver\Model\ClosurePeriod;
 use Derkosmonaut\OpenTimesBundle\Resolver\Model\OpeningHours;
+use Derkosmonaut\OpenTimesBundle\Resolver\Model\Season;
 use Derkosmonaut\OpenTimesBundle\Resolver\Model\Slot;
 use Derkosmonaut\OpenTimesBundle\Resolver\OpeningHoursResolver;
 use PHPUnit\Framework\TestCase;
@@ -49,6 +50,27 @@ final class ViewDataBuilderTest extends TestCase
         $this->assertCount(1, $view['days'][3]['windows']); // Samstag
         $this->assertTrue($view['days'][4]['closed']); // Sonntag
         $this->assertSame([], $view['days'][4]['windows']);
+    }
+
+    public function testNoticesCombineGeneralAndActiveSeason(): void
+    {
+        $slots = [Slot::allDays('10:00', '18:00')];
+        $hours = new OpeningHours(
+            [Slot::allDays('09:00', '17:00')],
+            [
+                new Season('2026-04-01', '2026-09-30', true, 0, $slots, 'Sommer', "Witterungsabhängig\n\n Bei Regen geschlossen "),
+                new Season('2026-10-01', '2026-10-31', true, 0, $slots, 'Herbst', 'Nur Herbst'),
+            ],
+            notice: "Letzter Einlass 1 Stunde vor Schließung\n",
+        );
+
+        $summer = $this->builder->build($hours, $this->at('2026-07-01 10:00'), self::LABELS);
+        $this->assertSame(['Letzter Einlass 1 Stunde vor Schließung', 'Witterungsabhängig', 'Bei Regen geschlossen'], $summer['notices']);
+
+        $winter = $this->builder->build($hours, $this->at('2026-01-07 10:00'), self::LABELS);
+        $this->assertSame(['Letzter Einlass 1 Stunde vor Schließung'], $winter['notices']);
+
+        $this->assertSame([], $this->builder->build($this->museum(), $this->at('2026-01-07 10:00'), self::LABELS)['notices']);
     }
 
     public function testClosureKeepsPlannedTimesButMarksTheDay(): void

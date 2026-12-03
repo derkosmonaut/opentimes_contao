@@ -8,6 +8,8 @@ $GLOBALS['TL_LANG']['tl_oh_location']['street'] = ['Street', 'Street and house n
 $GLOBALS['TL_LANG']['tl_oh_location']['postal'] = ['Postal code', ''];
 $GLOBALS['TL_LANG']['tl_oh_location']['city'] = ['City', ''];
 $GLOBALS['TL_LANG']['tl_oh_location']['holiday_region'] = ['Public holidays', 'The location is closed on public holidays of this German state. An exception for the same day takes precedence.'];
+$GLOBALS['TL_LANG']['tl_oh_location']['notice'] = ['General notes', 'Always apply, e.g. "Last admission one hour before closing". One line per note.'];
+$GLOBALS['TL_LANG']['tl_oh_location']['notice_legend'] = 'Notes';
 $GLOBALS['TL_LANG']['tl_oh_location']['opentimes_preview'] = ['Preview', ''];
 $GLOBALS['TL_LANG']['tl_oh_location']['preview'] = ['Preview (saved state)', ''];
 

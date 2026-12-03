@@ -8,6 +8,8 @@ $GLOBALS['TL_LANG']['tl_oh_location']['street'] =['Straße', 'Straße und Hausnu
 $GLOBALS['TL_LANG']['tl_oh_location']['postal'] = ['Postleitzahl', ''];
 $GLOBALS['TL_LANG']['tl_oh_location']['city'] = ['Ort', ''];
 $GLOBALS['TL_LANG']['tl_oh_location']['holiday_region'] = ['Feiertage', 'An gesetzlichen Feiertagen dieses Bundeslandes ist geschlossen. Eine Ausnahme für denselben Tag hat Vorrang.'];
+$GLOBALS['TL_LANG']['tl_oh_location']['notice'] = ['Allgemeine Hinweise', 'Gelten immer, z. B. „Letzter Einlass eine Stunde vor Schließung“. Eine Zeile je Hinweis.'];
+$GLOBALS['TL_LANG']['tl_oh_location']['notice_legend'] = 'Hinweise';
 $GLOBALS['TL_LANG']['tl_oh_location']['opentimes_preview'] = ['Vorschau', ''];
 $GLOBALS['TL_LANG']['tl_oh_location']['preview'] = ['Vorschau (gespeicherter Stand)', ''];
 

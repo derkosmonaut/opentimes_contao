@@ -73,6 +73,8 @@ markiert) und **Ausnahmen und Feiertage** der nächsten Monate. Wie weit voraus,
 (1 bis 24 Monate). Damit die Ausnahmen mit Namen erscheinen, bekommen sie beim Anlegen einen Titel
 (z. B. „Betriebsferien“). Feiertage stammen aus dem beim Ort gewählten Bundesland.
 
+**Hinweise:** Beim Ort gibt es „Allgemeine Hinweise“, die immer gelten (z. B. „Letzter Einlass eine Stunde vor Schließung“), und bei jeder Saison „Hinweise zur Saison“, die nur erscheinen, solange die Saison aktiv ist (z. B. „Witterungsabhängig“). Pro Zeile ein Hinweis. Sie stehen in allen Layouts unter den Zeiten, in der Übersicht gehören Saison-Hinweise zum jeweiligen Saison-Block.
+
 ![Inhaltselement „Öffnungszeiten“](docs/screenshots/inhaltselement.png)
 
 **6. Schließungs-Hinweis im Seiten-Layout.** Das Modul „Schließungs-Hinweis“ anlegen (Orte wählen, ohne Auswahl

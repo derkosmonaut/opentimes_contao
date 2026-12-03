@@ -1,0 +1,6 @@
+{# Hinweise: allgemeine des Ortes und, falls vorhanden, die der gültigen Saison. Erwartet: notices (Liste von Texten). #}
+{% if notices %}
+  <ul class="opentimes__notices">
+    {% for notice in notices %}<li>{{ notice }}</li>{% endfor %}
+  </ul>
+{% endif %}

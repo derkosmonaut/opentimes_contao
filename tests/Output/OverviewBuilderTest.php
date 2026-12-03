@@ -59,6 +59,22 @@ final class OverviewBuilderTest extends TestCase
         self::assertSame('', $this->builder->build(new OpeningHours([Slot::allDays('09:00', '17:00')]), $this->at('2026-11-18'), self::LABELS)['blocks'][0]['title']);
     }
 
+    public function testNoticesPerSeasonAndGeneral(): void
+    {
+        $slots = [Slot::allDays('10:00', '18:00')];
+        $hours = new OpeningHours(
+            [Slot::allDays('09:00', '17:00')],
+            [new Season('2026-04-01', '2026-12-31', true, 0, $slots, 'Sommer', 'Witterungsabhängig')],
+            notice: 'Letzter Einlass 1 Stunde vor Schließung',
+        );
+
+        $view = $this->builder->build($hours, $this->at('2026-11-18'), self::LABELS);
+
+        self::assertSame(['Letzter Einlass 1 Stunde vor Schließung'], $view['notices']);
+        self::assertSame(['Witterungsabhängig'], $view['blocks'][0]['notices']);
+        self::assertSame([], $view['blocks'][1]['notices']);
+    }
+
     public function testNoStandardPlan(): void
     {
         $view = $this->builder->build(new OpeningHours(null), $this->at('2026-11-18'), self::LABELS);

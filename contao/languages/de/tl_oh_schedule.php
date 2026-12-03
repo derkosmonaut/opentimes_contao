@@ -14,6 +14,8 @@ $GLOBALS['TL_LANG']['tl_oh_schedule']['types'] = [
     'season' => 'Saisonzeiten',
 ];
 
+$GLOBALS['TL_LANG']['tl_oh_schedule']['notice'] = ['Hinweise zur Saison', 'Gelten nur, solange diese Saison aktiv ist, z. B. „Witterungsabhängig“. Eine Zeile je Hinweis.'];
+$GLOBALS['TL_LANG']['tl_oh_schedule']['notice_legend'] = 'Hinweise';
 $GLOBALS['TL_LANG']['tl_oh_schedule']['title_legend'] = 'Zeitplan';
 $GLOBALS['TL_LANG']['tl_oh_schedule']['season_legend'] = 'Saison';
 

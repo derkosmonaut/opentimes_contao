@@ -34,6 +34,7 @@
         {% if block.current %}<span class="opentimes__badge">{{ labels.overview_current }}</span>{% endif %}
       </span>
       {{ _self.groups(block.groups, labels) }}
+      {% include "@Contao/opentimes/_notices.html.twig" with {notices: block.notices} %}
     </section>
   {% endfor %}
 

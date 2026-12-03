@@ -87,6 +87,7 @@ class HoursRenderer
                 'location' => $location,
                 'status' => $view['status'],
                 'has_plan' => $view['hasPlan'],
+                'notices' => $view['notices'],
                 'days' => $view['days'],
                 'today' => $view['days'][0] ?? null,
                 'json_ld' => $jsonLd,
@@ -109,7 +110,7 @@ class HoursRenderer
         $template->set('json_lds', $jsonLds);
 
         // einfache Layouts greifen direkt auf den ersten Ort zu
-        foreach (['location', 'status', 'has_plan', 'days', 'today', 'json_ld', 'overview'] as $key) {
+        foreach (['location', 'status', 'has_plan', 'days', 'today', 'json_ld', 'overview', 'notices'] as $key) {
             $template->set($key, $entries[0][$key]);
         }
 
