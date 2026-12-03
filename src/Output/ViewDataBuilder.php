@@ -82,7 +82,7 @@ final class ViewDataBuilder
             // allgemeine Hinweise des Ortes, dann die der gerade gültigen Saison
             'notices' => [
                 ...self::splitNotice($hours->notice),
-                ...self::splitNotice($this->resolver->getActiveSeason($hours, $now)?->notice ?? ''),
+                ...self::splitNotice($this->resolver->getActiveSeason($hours, $now)->notice ?? ''),
             ],
             'days' => $rows,
         ];
