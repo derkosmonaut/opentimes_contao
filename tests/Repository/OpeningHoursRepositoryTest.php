@@ -26,8 +26,8 @@ final class OpeningHoursRepositoryTest extends TestCase
         $this->connection = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
 
         foreach ([
-            'CREATE TABLE tl_oh_location (id INTEGER PRIMARY KEY, title TEXT, schema_type TEXT, street TEXT, postal TEXT, city TEXT, holiday_region TEXT)',
-            'CREATE TABLE tl_oh_schedule (id INTEGER PRIMARY KEY, pid INTEGER, type TEXT, title TEXT, "start" INTEGER, "stop" INTEGER, recurring TEXT, priority INTEGER)',
+            'CREATE TABLE tl_oh_location (id INTEGER PRIMARY KEY, title TEXT, schema_type TEXT, street TEXT, postal TEXT, city TEXT, holiday_region TEXT, notice TEXT)',
+            'CREATE TABLE tl_oh_schedule (id INTEGER PRIMARY KEY, pid INTEGER, type TEXT, title TEXT, notice TEXT, "start" INTEGER, "stop" INTEGER, recurring TEXT, priority INTEGER)',
             'CREATE TABLE tl_oh_slot (id INTEGER PRIMARY KEY, pid INTEGER, weekdays BLOB, opens TEXT, closes TEXT, opens2 TEXT, closes2 TEXT)',
             'CREATE TABLE tl_oh_exception (id INTEGER PRIMARY KEY, pid INTEGER, type TEXT, title TEXT, "start" INTEGER, "stop" INTEGER, recurring TEXT, opens TEXT, closes TEXT, opens2 TEXT, closes2 TEXT)',
             'CREATE TABLE tl_oh_closure (id INTEGER PRIMARY KEY, pid INTEGER, message TEXT, active TEXT, alert TEXT, "start" INTEGER, "stop" INTEGER)',
@@ -99,6 +99,17 @@ final class OpeningHoursRepositoryTest extends TestCase
         self::assertSame('Betriebsferien', $hours->exceptions[0]->title);
         self::assertSame('BY', $hours->holidayRegion);
         self::assertSame('Regulär', $hours->defaultTitle);
+    }
+
+    public function testNoticesAreLoaded(): void
+    {
+        $this->connection->insert('tl_oh_schedule', ['id' => 2, 'pid' => 1, 'type' => 'season', 'title' => 'Sommer', 'notice' => "Witterungsabhängig\nBei Regen geschlossen", 'start' => $this->timestamp('2026-04-01'), 'stop' => $this->timestamp('2026-10-31'), 'recurring' => '1', 'priority' => 0]);
+        $this->connection->update('tl_oh_location', ['notice' => 'Letzter Einlass 1 Stunde vor Schließung'], ['id' => 1]);
+
+        $hours = $this->repository()->loadHours(1, $this->timezone);
+
+        self::assertSame('Letzter Einlass 1 Stunde vor Schließung', $hours->notice);
+        self::assertSame("Witterungsabhängig\nBei Regen geschlossen", $hours->seasons[0]->notice);
     }
 
     public function testSeasonOutsideItsRangeIsNotActive(): void

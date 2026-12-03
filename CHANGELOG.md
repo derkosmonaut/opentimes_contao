@@ -2,6 +2,12 @@
 
 ## Unveröffentlicht
 
+### Neu (Hinweise)
+- Neues Feld „Allgemeine Hinweise“ beim Ort: gilt immer, z. B. „Letzter Einlass eine Stunde vor Schließung“. Eine Zeile je Hinweis
+- Neues Feld „Hinweise zur Saison“ bei Saisonzeiten: erscheint nur, solange die Saison aktiv ist, z. B. „Witterungsabhängig“
+- Ausgabe: Die Hinweise stehen in allen Layouts unter den Zeiten; in der Übersicht gehören Saison-Hinweise zum jeweiligen Saison-Block
+- Neue Spalten `notice` in `tl_oh_location` und `tl_oh_schedule` (Datenbank im Contao-Installtool aktualisieren)
+
 ### Neu (Duplizieren)
 - Backend: Orte, Zeitpläne, Zeitfenster, Ausnahmen und Schließungen lassen sich duplizieren. Bei Orten und Zeitplänen gibt es zusätzlich „mit Unterelementen duplizieren“ (Ort inkl. Zeitpläne, Zeitfenster, Ausnahmen, Schließungen). Kopierte Orte erhalten den Zusatz „(Kopie)“
 - Übersicht: Der Standard-Block zeigt die Bezeichnung des Standardplans aus dem Backend (z. B. „Regulär“); ohne Titel bleibt „Standard“

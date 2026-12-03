@@ -24,11 +24,22 @@ final class ViewDataBuilder
     }
 
     /**
+     * Zerlegt ein Hinweisfeld in Zeilen: ein Hinweis je nicht leerer Zeile.
+     *
+     * @return list<string>
+     */
+    public static function splitNotice(string $text): array
+    {
+        return array_values(array_filter(array_map('trim', preg_split('/\R/', $text) ?: [])));
+    }
+
+    /**
      * @param array<int, string> $weekdayLabels Bezeichnungen je ISO-Wochentag (1 = Montag ... 7 = Sonntag)
      *
      * @return array{
      *     status: Status,
      *     hasPlan: bool,
+     *     notices: list<string>,
      *     days: list<array{
      *         date: DateTimeImmutable,
      *         weekday: int,
@@ -68,6 +79,11 @@ final class ViewDataBuilder
         return [
             'status' => $this->resolver->getStatus($hours, $now),
             'hasPlan' => $hours->hasPlan(),
+            // allgemeine Hinweise des Ortes, dann die der gerade gültigen Saison
+            'notices' => [
+                ...self::splitNotice($hours->notice),
+                ...self::splitNotice($this->resolver->getActiveSeason($hours, $now)->notice ?? ''),
+            ],
             'days' => $rows,
         ];
     }

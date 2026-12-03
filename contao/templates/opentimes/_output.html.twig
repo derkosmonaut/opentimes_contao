@@ -19,6 +19,8 @@
       {% elseif show_week and entry.has_plan %}
         {% include "@Contao/opentimes/_week.html.twig" with {days: entry.days, location: entry.location} %}
       {% endif %}
+
+      {% include "@Contao/opentimes/_notices.html.twig" with {notices: layout == 'overview' ? (entry.overview.notices ?? []) : entry.notices} %}
     </div>
   {% endfor %}
 

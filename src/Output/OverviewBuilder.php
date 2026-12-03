@@ -36,7 +36,8 @@ final class OverviewBuilder
      *     standard: list<Group>|null,
      *     standardCurrent: bool,
      *     seasons: list<array{title: string, start: DateTimeImmutable, stop: DateTimeImmutable, recurring: bool, current: bool, groups: list<Group>}>,
-     *     blocks: list<array{kind: string, title: string, start: DateTimeImmutable|null, stop: DateTimeImmutable|null, recurring: bool, current: bool, groups: list<Group>}>,
+     *     blocks: list<array{kind: string, title: string, start: DateTimeImmutable|null, stop: DateTimeImmutable|null, recurring: bool, current: bool, groups: list<Group>, notices: list<string>}>,
+     *     notices: list<string>,
      *     upcoming: list<array{kind: string, title: string, start: DateTimeImmutable, stop: DateTimeImmutable|null, closed: bool, windows: list<Window>}>,
      *     until: DateTimeImmutable
      * }
@@ -55,7 +56,7 @@ final class OverviewBuilder
         $blocks = [];
 
         if (null !== $standard) {
-            $blocks[] = ['kind' => 'standard', 'title' => $hours->defaultTitle, 'start' => null, 'stop' => null, 'recurring' => false, 'current' => $standardCurrent, 'groups' => $standard];
+            $blocks[] = ['kind' => 'standard', 'title' => $hours->defaultTitle, 'start' => null, 'stop' => null, 'recurring' => false, 'current' => $standardCurrent, 'groups' => $standard, 'notices' => []];
         }
 
         foreach ($seasons as $season) {
@@ -70,6 +71,7 @@ final class OverviewBuilder
             'standardCurrent' => $standardCurrent,
             'seasons' => $seasons,
             'blocks' => $blocks,
+            'notices' => ViewDataBuilder::splitNotice($hours->notice),
             'upcoming' => $this->upcoming($hours, $today, $until),
             'until' => $until->modify('-1 day'),
         ];
@@ -155,7 +157,7 @@ final class OverviewBuilder
      *
      * @param array<int, string> $weekdayLabels
      *
-     * @return list<array{title: string, start: DateTimeImmutable, stop: DateTimeImmutable, recurring: bool, current: bool, groups: list<Group>}>
+     * @return list<array{title: string, start: DateTimeImmutable, stop: DateTimeImmutable, recurring: bool, current: bool, groups: list<Group>, notices: list<string>}>
      */
     private function seasons(OpeningHours $hours, DateTimeImmutable $today, ?Season $active, array $weekdayLabels): array
     {
@@ -181,6 +183,7 @@ final class OverviewBuilder
                     'recurring' => $season->recurring,
                     'current' => $current,
                     'groups' => $this->groups($season->slots, $weekdayLabels),
+                    'notices' => ViewDataBuilder::splitNotice($season->notice),
                 ],
             ];
         }

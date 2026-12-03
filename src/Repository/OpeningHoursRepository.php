@@ -60,7 +60,7 @@ class OpeningHoursRepository
     public function loadHours(int $locationId, DateTimeZone $timezone): OpeningHours
     {
         $schedules = $this->connection->fetchAllAssociative(
-            'SELECT id, type, title, `start`, `stop`, recurring, priority FROM tl_oh_schedule WHERE pid = ? ORDER BY id',
+            'SELECT id, type, title, notice, `start`, `stop`, recurring, priority FROM tl_oh_schedule WHERE pid = ? ORDER BY id',
             [$locationId],
         );
 
@@ -98,7 +98,7 @@ class OpeningHoursRepository
                     continue;
                 }
 
-                $seasons[] = new Season($start, $stop ?? $start, '' !== (string) $schedule['recurring'], (int) $schedule['priority'], $slots, (string) $schedule['title']);
+                $seasons[] = new Season($start, $stop ?? $start, '' !== (string) $schedule['recurring'], (int) $schedule['priority'], $slots, (string) $schedule['title'], (string) $schedule['notice']);
 
                 continue;
             }
@@ -116,6 +116,7 @@ class OpeningHoursRepository
             $this->loadHolidays($locationId, $timezone),
             $this->holidayRegion($locationId),
             $defaultTitle,
+            (string) $this->connection->fetchOne('SELECT notice FROM tl_oh_location WHERE id = ?', [$locationId]),
         );
     }
 

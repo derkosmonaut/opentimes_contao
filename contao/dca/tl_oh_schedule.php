@@ -49,7 +49,7 @@ $GLOBALS['TL_DCA']['tl_oh_schedule'] = [
     'palettes' => [
         '__selector__' => ['type'],
         'default' => '{title_legend},title,type',
-        'season' => '{title_legend},title,type;{season_legend},start,stop,recurring,priority',
+        'season' => '{title_legend},title,type;{season_legend},start,stop,recurring,priority;{notice_legend},notice',
     ],
     'fields' => [
         'id' => [
@@ -68,6 +68,12 @@ $GLOBALS['TL_DCA']['tl_oh_schedule'] = [
             'search' => true,
             'eval' => ['mandatory' => true, 'maxlength' => 255, 'tl_class' => 'w50'],
             'sql' => "varchar(255) NOT NULL default ''",
+        ],
+        // Hinweise, die nur gelten, solange die Saison aktiv ist; eine Zeile je Hinweis
+        'notice' => [
+            'inputType' => 'textarea',
+            'eval' => ['rows' => 3, 'style' => 'height:auto', 'tl_class' => 'clr'],
+            'sql' => 'text NULL',
         ],
         'type' => [
             'inputType' => 'select',
