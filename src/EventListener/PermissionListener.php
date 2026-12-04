@@ -36,7 +36,7 @@ class PermissionListener
             return;
         }
 
-        $granted = array_values(array_filter(array_map('strval', StringUtil::deserialize($user->opentimes_permissions, true))));
+        $granted = array_values(array_filter(array_map('strval', StringUtil::deserialize($user->__get('opentimes_permissions'), true))));
         $table = $dc->table;
 
         if (!AccessPolicy::allows($table, (string) Input::get('act'), $granted)) {
