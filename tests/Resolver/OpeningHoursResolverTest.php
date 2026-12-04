@@ -105,6 +105,24 @@ final class OpeningHoursResolverTest extends TestCase
         $this->assertSame('2026-01-11 16:00', $this->fmt($status->until));
     }
 
+    public function testExceptionHoursOnlyOnSelectedWeekdays(): void
+    {
+        // 02.02. (Mo) bis 08.02. (So): geänderte Zeiten nur Mo bis Mi, die übrigen Tage sind geschlossen
+        $period = new ExceptionDay('2026-02-02', '2026-02-08', false, false, [new Slot([1, 2, 3], '10:00', '14:00')]);
+        $hours = $this->museum(exceptions: [$period]);
+
+        $monday = $this->resolver->getStatus($hours, $this->at('2026-02-02 09:30'));
+        $this->assertFalse($monday->isOpen());
+        $this->assertSame('2026-02-02 10:00', $this->fmt($monday->nextOpen));
+
+        $this->assertTrue($this->resolver->getStatus($hours, $this->at('2026-02-03 11:00'))->isOpen());
+
+        // Donnerstag wäre regulär geöffnet, gehört aber zum Zeitraum: geschlossen
+        $thursday = $this->resolver->getStatus($hours, $this->at('2026-02-05 10:30'));
+        $this->assertFalse($thursday->isOpen());
+        $this->assertSame('2026-02-09 09:00', $this->fmt($thursday->nextOpen));
+    }
+
     public function testActiveClosureWithoutEnd(): void // Fall 17
     {
         $hours = $this->museum(closures: [new ClosurePeriod($this->at('2026-01-07 08:00'), null, true, 'Krank')]);

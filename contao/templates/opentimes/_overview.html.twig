@@ -53,6 +53,8 @@
             {% if item.title %}{{ item.title }}: {% elseif item.kind == 'holiday' %}{{ labels.overview_holiday }}: {% endif %}
             {% if item.closed %}
               {{ labels.closed }}
+            {% elseif item.groups %}
+              {% for group in item.groups %}<span class="opentimes__weekday-hours"><strong>{{ group.days }}</strong> {% if group.closed %}<span class="opentimes__overview-closed">{{ labels.closed }}</span>{% else %}{% for window in group.windows %}<span class="opentimes__window"><time>{{ window.opens }}</time> {{ labels.to }} <time>{{ window.closes }}</time> {{ labels.time_suffix }}</span>{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}</span>{% if not loop.last %}; {% endif %}{% endfor %}
             {% else %}
               {% for window in item.windows %}<span class="opentimes__window"><time>{{ window.opens }}</time> {{ labels.to }} <time>{{ window.closes }}</time> {{ labels.time_suffix }}</span>{% if not loop.last %}, {% endif %}{% endfor %}
             {% endif %}

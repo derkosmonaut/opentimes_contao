@@ -5,9 +5,12 @@ declare(strict_types=1);
 use Contao\DataContainer;
 use Contao\DC_Table;
 
+// Schnellauswahl für die Wochentage (Mo–Fr, Wochenende, alle)
+$GLOBALS['TL_JAVASCRIPT']['opentimes_backend'] = 'bundles/derkosmonautopentimes/js/backend.js';
+
 /*
  * Ausnahme für ein Datum oder einen Datumsbereich. Sie ersetzt den ganzen Tag:
- * entweder "geschlossen" oder abweichende Zeiten (bis zu zwei Fenster).
+ * entweder "geschlossen" oder abweichende Zeiten (bis zu zwei Fenster), optional nur für bestimmte Wochentage.
  */
 $GLOBALS['TL_DCA']['tl_oh_exception'] = [
     'config' => [
@@ -50,7 +53,7 @@ $GLOBALS['TL_DCA']['tl_oh_exception'] = [
         '__selector__' => ['type'],
         'default' => '{title_legend},title;{date_legend},start,stop,recurring;{hours_legend},type',
         'closed' => '{title_legend},title;{date_legend},start,stop,recurring;{hours_legend},type',
-        'hours' => '{title_legend},title;{date_legend},start,stop,recurring;{hours_legend},type,opens,closes,opens2,closes2',
+        'hours' => '{title_legend},title;{date_legend},start,stop,recurring;{hours_legend},type,weekdays,opens,closes,opens2,closes2',
     ],
     'fields' => [
         'id' => [
@@ -94,6 +97,14 @@ $GLOBALS['TL_DCA']['tl_oh_exception'] = [
             'filter' => true,
             'eval' => ['submitOnChange' => true, 'tl_class' => 'w50'],
             'sql' => "varchar(16) NOT NULL default 'closed'",
+        ],
+        // leer = alle Tage des Zeitraums; sonst gelten die Zeiten nur an diesen Wochentagen, die übrigen Tage sind geschlossen
+        'weekdays' => [
+            'inputType' => 'checkbox',
+            'options' => [1, 2, 3, 4, 5, 6, 7],
+            'reference' => &$GLOBALS['TL_LANG']['tl_oh_exception']['weekday_names'],
+            'eval' => ['multiple' => true, 'tl_class' => 'clr'],
+            'sql' => 'blob NULL',
         ],
         'opens' => [
             'inputType' => 'text',
