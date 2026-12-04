@@ -36,8 +36,7 @@ $GLOBALS['TL_LANG']['tl_oh_location']['holiday_legend'] = 'Feiertage';
 $GLOBALS['TL_LANG']['tl_oh_location']['preview_legend'] = 'Vorschau';
 
 $GLOBALS['TL_LANG']['tl_oh_location']['edit'] = ['Ort bearbeiten', 'Ort ID %s bearbeiten'];
-$GLOBALS['TL_LANG']['tl_oh_location']['copy'] = ['Ort duplizieren', 'Ort ID %s duplizieren'];
-$GLOBALS['TL_LANG']['tl_oh_location']['copyChilds'] = ['Ort mit Zeitplänen, Ausnahmen und Schließungen duplizieren', 'Ort mit Zeitplänen, Ausnahmen und Schließungen duplizieren (ID %s)'];
+$GLOBALS['TL_LANG']['tl_oh_location']['copy'] = ['Ort duplizieren', 'Ort ID %s mit Zeitplänen, Ausnahmen und Schließungen duplizieren'];
 $GLOBALS['TL_LANG']['tl_oh_location']['schedules'] = ['Zeitpläne', 'Standard- und Saisonzeiten von Ort ID %s'];
 $GLOBALS['TL_LANG']['tl_oh_location']['exceptions'] = ['Ausnahmen', 'Ausnahmen von Ort ID %s'];
 $GLOBALS['TL_LANG']['tl_oh_location']['closures'] = ['Schließungen', 'Spontane Schließungen von Ort ID %s'];
