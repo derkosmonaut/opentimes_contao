@@ -6,6 +6,9 @@
 - Rechte pro Benutzergruppe: Unter „Öffnungszeiten“ der Gruppe (und des Benutzers) wählt man, welche Bereiche bearbeitet werden dürfen: Orte, Zeitpläne (inkl. Zeitfenster), Ausnahmen, Schließungen. Beispiel: Eine Gruppe mit nur „Ausnahmen“ sieht die Ortsliste, kann aber nur die Ausnahmen pflegen. Ohne Auswahl ist der Zugriff nicht eingeschränkt (wie bisher); Administratoren sind nie eingeschränkt
 - Neue Spalte `opentimes_permissions` in `tl_user_group` und `tl_user` (Datenbank im Contao-Installtool aktualisieren)
 
+### Geändert (Übersicht)
+- Übersicht: Der Abschnitt „Ausnahmen und Feiertage“ erscheint nur, wenn im Zeitraum etwas eingetragen ist; ohne Einträge entfällt er ganz
+
 ### Geändert (Duplizieren)
 - Ort und Zeitplan haben nur noch eine Duplizieren-Schaltfläche; sie kopiert immer alle Unterelemente (Ort: Zeitpläne, Zeitfenster, Ausnahmen, Schließungen; Zeitplan: Zeitfenster)
 

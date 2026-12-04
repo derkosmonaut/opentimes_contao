@@ -38,11 +38,10 @@
     </section>
   {% endfor %}
 
-  <section class="opentimes__overview-block">
-    <span class="opentimes__overview-title">{{ labels.overview_upcoming }}</span>
-    {% if overview.upcoming is empty %}
-      <p class="opentimes__overview-note">{{ labels.overview_none }}</p>
-    {% else %}
+  {# ohne Ausnahmen und Feiertage im Zeitraum entfällt der ganze Abschnitt #}
+  {% if overview.upcoming %}
+    <section class="opentimes__overview-block">
+      <span class="opentimes__overview-title">{{ labels.overview_upcoming }}</span>
       <dl class="opentimes__overview-list">
         {% for item in overview.upcoming %}
           <dt>
@@ -62,6 +61,6 @@
         {% endfor %}
       </dl>
       <p class="opentimes__overview-note">{{ labels.overview_upcoming_until }} {{ overview.until|date('d.m.Y') }}</p>
-    {% endif %}
-  </section>
+    </section>
+  {% endif %}
 </div>
