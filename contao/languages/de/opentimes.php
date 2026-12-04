@@ -30,7 +30,6 @@ $GLOBALS['TL_LANG']['opentimes'] = [
     'overview_season' => 'Saison',
     'overview_upcoming' => 'Ausnahmen und Feiertage',
     'overview_upcoming_until' => 'bis einschließlich',
-    'overview_none' => 'In diesem Zeitraum sind keine Ausnahmen oder Feiertage eingetragen.',
     'overview_current' => 'aktuell',
     'overview_yearly' => 'jährlich',
     'overview_holiday' => 'Feiertag',

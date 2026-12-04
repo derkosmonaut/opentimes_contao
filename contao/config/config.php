@@ -2,6 +2,9 @@
 
 declare(strict_types=1);
 
+// Rechte der Benutzergruppe (werden aus den Gruppen in den Benutzer übernommen)
+$GLOBALS['TL_PERMISSIONS'][] = 'opentimes_permissions';
+
 // Backend-Modul im Bereich "Inhalte"
 $GLOBALS['BE_MOD']['content']['opentimes'] = [
     'tables' => [

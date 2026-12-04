@@ -73,6 +73,8 @@ markiert) und **Ausnahmen und Feiertage** der nächsten Monate. Wie weit voraus,
 (1 bis 24 Monate). Damit die Ausnahmen mit Namen erscheinen, bekommen sie beim Anlegen einen Titel
 (z. B. „Betriebsferien“). Feiertage stammen aus dem beim Ort gewählten Bundesland.
 
+**Rechte:** Im Backend lassen sich die Bereiche pro Benutzergruppe trennen. In der Gruppe (oder im Benutzer mit eigenen Rechten) gibt es unter „Öffnungszeiten“ vier Rechte: *Orte*, *Zeitpläne* (inkl. Zeitfenster), *Ausnahmen* und *Schließungen*. Das Modul „Öffnungszeiten“ muss weiterhin unter „Backend-Module“ freigegeben sein. Eine Gruppe mit nur „Ausnahmen“ sieht die Ortsliste, kann aber nur Ausnahmen pflegen; ohne „Orte“ sind Anlegen, Bearbeiten und Löschen von Orten gesperrt. Ohne Auswahl ist der Zugriff nicht eingeschränkt, Administratoren sind nie eingeschränkt.
+
 **Ausnahmen mit Wochentagen:** Bei „Abweichende Zeiten“ kann man optional Wochentage wählen, z. B. „Winterzeiten 07.12. bis 13.12., nur Mo–Fr 10:00 bis 14:00 Uhr“. Ohne Auswahl gelten die Zeiten an allen Tagen des Zeitraums. Mit Auswahl sind die übrigen Tage des Zeitraums geschlossen.
 
 **Hinweise:** Beim Ort gibt es „Allgemeine Hinweise“, die immer gelten (z. B. „Letzter Einlass eine Stunde vor Schließung“), und bei jeder Saison „Hinweise zur Saison“, die nur erscheinen, solange die Saison aktiv ist (z. B. „Witterungsabhängig“). Pro Zeile ein Hinweis. Sie stehen in allen Layouts unter den Zeiten, in der Übersicht gehören Saison-Hinweise zum jeweiligen Saison-Block.
