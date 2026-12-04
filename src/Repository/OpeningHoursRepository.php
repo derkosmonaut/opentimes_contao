@@ -149,7 +149,7 @@ class OpeningHoursRepository
     private function loadExceptions(int $locationId, DateTimeZone $timezone): array
     {
         $rows = $this->connection->fetchAllAssociative(
-            'SELECT type, title, `start`, `stop`, recurring, opens, closes, opens2, closes2 FROM tl_oh_exception WHERE pid = ? ORDER BY `start`',
+            'SELECT type, title, weekdays, `start`, `stop`, recurring, opens, closes, opens2, closes2 FROM tl_oh_exception WHERE pid = ? ORDER BY `start`',
             [$locationId],
         );
 
@@ -163,6 +163,7 @@ class OpeningHoursRepository
             }
 
             $slots = [];
+            $weekdays = $this->parseWeekdays($row['weekdays'] ?? null);
 
             if ('hours' === $row['type']) {
                 foreach ([['opens', 'closes'], ['opens2', 'closes2']] as [$opens, $closes]) {
@@ -170,7 +171,7 @@ class OpeningHoursRepository
                     $to = TimeFormat::normalize((string) $row[$closes], true, $timezone);
 
                     if (null !== $from && null !== $to) {
-                        $slots[] = Slot::allDays($from, $to);
+                        $slots[] = [] === $weekdays ? Slot::allDays($from, $to) : new Slot($weekdays, $from, $to);
                     }
                 }
             }
@@ -233,10 +234,7 @@ class OpeningHoursRepository
      */
     private function createSlots(array $row, DateTimeZone $timezone): array
     {
-        $weekdays = array_values(array_filter(
-            array_map('intval', StringUtil::deserialize($row['weekdays'], true)),
-            static fn (int $day): bool => $day >= 1 && $day <= 7,
-        ));
+        $weekdays = $this->parseWeekdays($row['weekdays']);
 
         if ([] === $weekdays) {
             return [];
@@ -255,6 +253,17 @@ class OpeningHoursRepository
         }
 
         return $slots;
+    }
+
+    /**
+     * @return list<int> ISO-Wochentage 1 bis 7; leer, wenn keine (gültigen) gewählt sind
+     */
+    private function parseWeekdays(mixed $value): array
+    {
+        return array_values(array_filter(
+            array_map('intval', StringUtil::deserialize($value, true)),
+            static fn (int $day): bool => $day >= 1 && $day <= 7,
+        ));
     }
 
     private function formatDate(mixed $timestamp, DateTimeZone $timezone): ?string

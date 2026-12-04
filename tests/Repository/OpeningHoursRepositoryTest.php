@@ -29,7 +29,7 @@ final class OpeningHoursRepositoryTest extends TestCase
             'CREATE TABLE tl_oh_location (id INTEGER PRIMARY KEY, title TEXT, schema_type TEXT, street TEXT, postal TEXT, city TEXT, holiday_region TEXT, notice TEXT)',
             'CREATE TABLE tl_oh_schedule (id INTEGER PRIMARY KEY, pid INTEGER, type TEXT, title TEXT, notice TEXT, "start" INTEGER, "stop" INTEGER, recurring TEXT, priority INTEGER)',
             'CREATE TABLE tl_oh_slot (id INTEGER PRIMARY KEY, pid INTEGER, weekdays BLOB, opens TEXT, closes TEXT, opens2 TEXT, closes2 TEXT)',
-            'CREATE TABLE tl_oh_exception (id INTEGER PRIMARY KEY, pid INTEGER, type TEXT, title TEXT, "start" INTEGER, "stop" INTEGER, recurring TEXT, opens TEXT, closes TEXT, opens2 TEXT, closes2 TEXT)',
+            'CREATE TABLE tl_oh_exception (id INTEGER PRIMARY KEY, pid INTEGER, type TEXT, title TEXT, weekdays BLOB, "start" INTEGER, "stop" INTEGER, recurring TEXT, opens TEXT, closes TEXT, opens2 TEXT, closes2 TEXT)',
             'CREATE TABLE tl_oh_closure (id INTEGER PRIMARY KEY, pid INTEGER, message TEXT, active TEXT, alert TEXT, "start" INTEGER, "stop" INTEGER)',
         ] as $sql) {
             $this->connection->executeStatement($sql);
@@ -99,6 +99,18 @@ final class OpeningHoursRepositoryTest extends TestCase
         self::assertSame('Betriebsferien', $hours->exceptions[0]->title);
         self::assertSame('BY', $hours->holidayRegion);
         self::assertSame('Regulär', $hours->defaultTitle);
+    }
+
+    public function testExceptionWeekdaysAreLoaded(): void
+    {
+        $base = ['pid' => 1, 'type' => 'hours', 'title' => '', 'start' => $this->timestamp('2026-02-02'), 'stop' => $this->timestamp('2026-02-08'), 'recurring' => '', 'opens' => '10:00', 'closes' => '14:00', 'opens2' => '', 'closes2' => ''];
+        $this->connection->insert('tl_oh_exception', $base + ['weekdays' => serialize(['1', '2', '3'])]);
+        $this->connection->insert('tl_oh_exception', $base + ['weekdays' => null]);
+
+        $hours = $this->repository()->loadHours(1, $this->timezone);
+
+        self::assertSame([1, 2, 3], $hours->exceptions[0]->slots[0]->weekdays);
+        self::assertSame([1, 2, 3, 4, 5, 6, 7], $hours->exceptions[1]->slots[0]->weekdays);
     }
 
     public function testNoticesAreLoaded(): void

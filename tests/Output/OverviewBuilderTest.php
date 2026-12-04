@@ -151,6 +151,26 @@ final class OverviewBuilderTest extends TestCase
         self::assertSame('2027-01-17', $view['until']->format('Y-m-d'));
     }
 
+    public function testExceptionWithWeekdaysIsGroupedByWeekday(): void
+    {
+        $hours = new OpeningHours(
+            [Slot::allDays('09:00', '17:00')],
+            [],
+            [
+                new ExceptionDay('2026-12-07', '2026-12-13', false, false, [new Slot([1, 2, 3, 4, 5], '10:00', '14:00')], 'Winterzeiten'),
+                new ExceptionDay('2026-12-20', null, false, false, [Slot::allDays('11:00', '13:00')], 'Alle Tage'),
+            ],
+        );
+
+        $view = $this->builder->build($hours, $this->at('2026-11-18'), self::LABELS, 2);
+
+        $weekly = $view['upcoming'][0];
+        self::assertNotNull($weekly['groups']);
+        self::assertSame(['Mo–Fr', 'Sa, So'], array_column($weekly['groups'], 'days'));
+        self::assertSame([false, true], array_column($weekly['groups'], 'closed'));
+        self::assertNull($view['upcoming'][1]['groups']);
+    }
+
     public function testHolidayCoveredByExceptionIsShownOnlyOnce(): void
     {
         $hours = new OpeningHours(

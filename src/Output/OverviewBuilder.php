@@ -38,7 +38,7 @@ final class OverviewBuilder
      *     seasons: list<array{title: string, start: DateTimeImmutable, stop: DateTimeImmutable, recurring: bool, current: bool, groups: list<Group>}>,
      *     blocks: list<array{kind: string, title: string, start: DateTimeImmutable|null, stop: DateTimeImmutable|null, recurring: bool, current: bool, groups: list<Group>, notices: list<string>}>,
      *     notices: list<string>,
-     *     upcoming: list<array{kind: string, title: string, start: DateTimeImmutable, stop: DateTimeImmutable|null, closed: bool, windows: list<Window>}>,
+     *     upcoming: list<array{kind: string, title: string, start: DateTimeImmutable, stop: DateTimeImmutable|null, closed: bool, windows: list<Window>, groups: list<Group>|null}>,
      *     until: DateTimeImmutable
      * }
      */
@@ -72,7 +72,7 @@ final class OverviewBuilder
             'seasons' => $seasons,
             'blocks' => $blocks,
             'notices' => ViewDataBuilder::splitNotice($hours->notice),
-            'upcoming' => $this->upcoming($hours, $today, $until),
+            'upcoming' => $this->upcoming($hours, $today, $until, $weekdayLabels),
             'until' => $until->modify('-1 day'),
         ];
     }
@@ -207,9 +207,11 @@ final class OverviewBuilder
     /**
      * Ausnahmen und Feiertage von heute bis zum Ende des Zeitraums, nach Datum sortiert.
      *
-     * @return list<array{kind: string, title: string, start: DateTimeImmutable, stop: DateTimeImmutable|null, closed: bool, windows: list<Window>}>
+     * @param array<int, string> $weekdayLabels
+     *
+     * @return list<array{kind: string, title: string, start: DateTimeImmutable, stop: DateTimeImmutable|null, closed: bool, windows: list<Window>, groups: list<Group>|null}>
      */
-    private function upcoming(OpeningHours $hours, DateTimeImmutable $today, DateTimeImmutable $until): array
+    private function upcoming(OpeningHours $hours, DateTimeImmutable $today, DateTimeImmutable $until, array $weekdayLabels): array
     {
         $items = [];
         $covered = [];
@@ -224,6 +226,8 @@ final class OverviewBuilder
                     'stop' => $stop,
                     'closed' => $exception->closed,
                     'windows' => $exception->closed ? [] : $this->windowsOf($exception->slots, $start),
+                    // gelten die Zeiten nur an bestimmten Wochentagen, zeigt die Übersicht sie je Wochentag
+                    'groups' => !$exception->closed && $this->restrictsWeekdays($exception->slots) ? $this->groups($exception->slots, $weekdayLabels) : null,
                 ];
             }
         }
@@ -239,7 +243,7 @@ final class OverviewBuilder
                         continue;
                     }
 
-                    $items[] = ['kind' => 'holiday', 'title' => $name, 'start' => $date, 'stop' => null, 'closed' => true, 'windows' => []];
+                    $items[] = ['kind' => 'holiday', 'title' => $name, 'start' => $date, 'stop' => null, 'closed' => true, 'windows' => [], 'groups' => null];
                 }
             }
         }
@@ -247,6 +251,20 @@ final class OverviewBuilder
         usort($items, static fn (array $a, array $b): int => $a['start'] <=> $b['start']);
 
         return $items;
+    }
+
+    /**
+     * @param list<Slot> $slots
+     */
+    private function restrictsWeekdays(array $slots): bool
+    {
+        foreach ($slots as $slot) {
+            if (\count($slot->weekdays) < 7) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**

@@ -7,6 +7,8 @@ $GLOBALS['TL_LANG']['tl_oh_exception']['start'] = ['Datum / von', 'Erster Tag de
 $GLOBALS['TL_LANG']['tl_oh_exception']['stop'] = ['bis', 'Letzter Tag; leer lassen für einen einzelnen Tag.'];
 $GLOBALS['TL_LANG']['tl_oh_exception']['recurring'] = ['Jährlich wiederholen', 'z. B. für Feiertage.'];
 $GLOBALS['TL_LANG']['tl_oh_exception']['type'] = ['Art', 'Eine Ausnahme ersetzt die Zeiten des ganzen Tages.'];
+$GLOBALS['TL_LANG']['tl_oh_exception']['weekdays'] = ['Wochentage', 'Optional. Ohne Auswahl gelten die Zeiten an allen Tagen des Zeitraums. Mit Auswahl gelten sie nur an diesen Wochentagen, die übrigen Tage des Zeitraums sind geschlossen.'];
+$GLOBALS['TL_LANG']['tl_oh_exception']['weekday_names'] = [1 => 'Montag', 2 => 'Dienstag', 3 => 'Mittwoch', 4 => 'Donnerstag', 5 => 'Freitag', 6 => 'Samstag', 7 => 'Sonntag'];
 $GLOBALS['TL_LANG']['tl_oh_exception']['opens'] = ['Öffnet um', 'Uhrzeit im Format HH:MM.'];
 $GLOBALS['TL_LANG']['tl_oh_exception']['closes'] = ['Schließt um', 'Uhrzeit im Format HH:MM.'];
 $GLOBALS['TL_LANG']['tl_oh_exception']['opens2'] = ['Zweites Fenster: öffnet um', 'Optional, z. B. nach einer Mittagspause.'];

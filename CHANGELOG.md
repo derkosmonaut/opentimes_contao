@@ -2,6 +2,11 @@
 
 ## Unveröffentlicht
 
+### Neu (Ausnahmen mit Wochentagen)
+- Ausnahmen mit „Abweichende Zeiten“ können auf Wochentage beschränkt werden (neues Feld „Wochentage“ mit Schnellauswahl). Ohne Auswahl gelten die Zeiten an allen Tagen des Zeitraums wie bisher; mit Auswahl sind die übrigen Tage des Zeitraums geschlossen
+- Übersicht: Solche Ausnahmen werden je Wochentag aufgeführt, z. B. „Mo–Fr 10:00 bis 14:00 Uhr; Sa–So Geschlossen“
+- Neue Spalte `weekdays` in `tl_oh_exception` (Datenbank im Contao-Installtool aktualisieren)
+
 ### Neu (Hinweise)
 - Neues Feld „Allgemeine Hinweise“ beim Ort: gilt immer, z. B. „Letzter Einlass eine Stunde vor Schließung“. Eine Zeile je Hinweis
 - Neues Feld „Hinweise zur Saison“ bei Saisonzeiten: erscheint nur, solange die Saison aktiv ist, z. B. „Witterungsabhängig“
